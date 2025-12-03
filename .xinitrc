@@ -12,7 +12,10 @@ if [ -d /etc/X11/xinit/xinitrc.d ] ; then
  unset f
 fi
 
-setxkbmap -option caps:escape &
+# setxkbmap -option ctrl:nocaps &
+# xcape -e 'Control_L=Escape' &
+
+redshift -l 27.1:93.6 -t 6500:3000 &
 
 # Wallpaper
 # xwallpaper --zoom $HOME/.local/share/wallpaper.jpg &
