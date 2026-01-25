@@ -105,6 +105,15 @@ zle -N zle-keymap-select
 #   export EDITOR='nvim'
 # fi
 
+export GRADLE_USER_HOME=/mnt/ssd/gradle
+
+export TMPDIR=/mnt/ssd/tmp
+export TEMP=/mnt/ssd/tmp
+export TMP=/mnt/ssd/tmp
+
+# export npm_config_cache=/mnt/ssd/npm-cache
+# export NPM_CONFIG_TMP=/mnt/ssd/tmp
+
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
 
