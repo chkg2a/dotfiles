@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eo pipefail
+file=$(screenshot select)
+tesseract "$file" stdout -l eng | xclip -selection clipboard

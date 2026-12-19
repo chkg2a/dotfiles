@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+set -e
+
+QUALITY=75          # Image quality (1–100)
+MAX_WIDTH=1920      # Resize images wider than this
+REPLACE=false
+
+usage() {
+    echo "Usage:"
+    echo "  $0 <input_dir> [--quality 1-100] [--max-width px] [--replace]"
+    exit 1
+}
+
+# ---------------- parse args ----------------
+INPUT_DIR=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --quality)
+            QUALITY="$2"
+            shift 2
+            ;;
+        --max-width)
+            MAX_WIDTH="$2"
+            shift 2
+            ;;
+        --replace)
+            REPLACE=true
+            shift
+            ;;
+        -*)
+            usage
+            ;;
+        *)
+            INPUT_DIR="$1"
+            shift
+            ;;
+    esac
+done
+
+[[ -z "$INPUT_DIR" ]] && usage
+[[ ! -d "$INPUT_DIR" ]] && echo "❌ Input directory not found" && exit 1
+
+INPUT_DIR="$(realpath "$INPUT_DIR")"
+
+if [[ "$REPLACE" == false ]]; then
+    OUTPUT_DIR="${INPUT_DIR}_compressed"
+    mkdir -p "$OUTPUT_DIR"
+    echo "📁 Output directory: $OUTPUT_DIR"
+else
+    echo "⚠️  REPLACE MODE ENABLED — originals will be overwritten"
+fi
+
+# ---------------- compress pptx ----------------
+find "$INPUT_DIR" -type f -iname "*.pptx" | while read -r pptx; do
+    echo "🔧 Compressing: $pptx"
+
+    WORKDIR="$(mktemp -d)"
+    unzip -qq "$pptx" -d "$WORKDIR"
+
+    MEDIA_DIR="$WORKDIR/ppt/media"
+    if [[ -d "$MEDIA_DIR" ]]; then
+        find "$MEDIA_DIR" -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) | while read -r img; do
+            mogrify \
+                -resize "${MAX_WIDTH}x>" \
+                -quality "$QUALITY" \
+                "$img"
+        done
+    fi
+
+    if [[ "$REPLACE" == true ]]; then
+        OUT="$pptx.tmp"
+    else
+        rel="${pptx#$INPUT_DIR/}"
+        OUT="$OUTPUT_DIR/$rel"
+        mkdir -p "$(dirname "$OUT")"
+    fi
+
+    (cd "$WORKDIR" && zip -qq -r "$OUT" .)
+
+    rm -rf "$WORKDIR"
+
+    if [[ "$REPLACE" == true ]]; then
+        mv "$OUT" "$pptx"
+    fi
+done
+
+echo "✅ PPTX compression complete"

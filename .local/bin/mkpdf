@@ -1,0 +1,45 @@
+
+#!/usr/bin/env bash
+
+set -e
+
+if (( $# < 2 )); then
+    echo "Usage: mkpdf <image1> [image2 ...] <output.pdf>"
+    exit 1
+fi
+
+ARGS=("$@")
+OUTPUT_PDF="${ARGS[$(( $# - 1 ))]}"
+
+IMAGES=()
+
+for ((i = 0; i < $# - 1; i++)); do
+    INPUT="${ARGS[$i]}"
+
+    if [[ -d "$INPUT" ]]; then
+        while IFS= read -r -d '' FILE; do
+            IMAGES+=("$FILE")
+        done < <(
+            find "$INPUT" -type f \
+                \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) \
+                -print0 | sort -z
+        )
+
+    elif [[ -f "$INPUT" ]]; then
+        IMAGES+=("$INPUT")
+    else
+        echo "Error: Not found: $INPUT" >&2
+        exit 1
+    fi
+done
+
+if (( ${#IMAGES[@]} == 0 )); then
+    echo "Error: No images found."
+    exit 1
+fi
+
+echo "Converting ${#IMAGES[@]} images..."
+
+img2pdf "${IMAGES[@]}" -o "$OUTPUT_PDF"
+
+echo "Successfully created: $OUTPUT_PDF"

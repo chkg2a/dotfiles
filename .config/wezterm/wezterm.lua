@@ -32,7 +32,7 @@ local font_name = "JetBrainsMonoNL NF"
 
 return {
 	-- OpenGL for GPU acceleration, Software for CPU
-	front_end = "OpenGL",
+	front_end = "WebGpu",
 
 	-- color_scheme = 'Chalkboard',
 	-- color_scheme = 'Ciapre',
@@ -55,7 +55,7 @@ return {
 		},
 	},
 	warn_about_missing_glyphs = false,
-	font_size = 15,
+	font_size = 12,
 	line_height = 1.0,
 	dpi = 96.0,
 

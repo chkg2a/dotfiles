@@ -1,0 +1,13 @@
+# Vim-style navigation with Alt
+
+alt + h
+    xdotool key --clearmodifiers Left
+
+alt + j
+    xdotool key --clearmodifiers Down
+
+alt + k
+    xdotool key --clearmodifiers Up
+
+alt + l
+    xdotool key --clearmodifiers Right

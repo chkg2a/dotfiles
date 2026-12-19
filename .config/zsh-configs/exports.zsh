@@ -13,12 +13,16 @@ export VCPKG_ROOT=~/vcpkg
 export BEMOJI_PICKER_CMD="dmenu"
 export BEMOJI_CLIP_CMD="xclip -selection clipboard"
 export BEMOJI_TYPE_CMD="xdotool key --delay 50 ctrl+shift+v"
-export GEMINI_API_KEY="AIzaSyB7e0KsdUiz762a7FMu8lE1hGsAi9EEwuc"
 
-export ZLIBRARY_EMAIL="chkg2a@gmail.com"
-export ZLIBRARY_PASSWORD=",9UJ\"3TXipo/mBF(]/'J"
+export LS_COLORS="di=34:ow=34:tw=34"
+#
+# export GTK_IM_MODULE=fcitx
+# export QT_IM_MODULE=fcitx
+# export XMODIFIERS=@im=fcitx
+export GTK_IM_MODULE=ibus
+export QT_IM_MODULE=ibus
+export XMODIFIERS=@im=ibus
 
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
-eval "$(zoxide init zsh --cmd cd)"

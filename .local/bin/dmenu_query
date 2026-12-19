@@ -1,0 +1,50 @@
+#!/bin/sh
+
+BROWSER="brave --new-window"
+
+# Ensure argument is provided
+[ -z "$1" ] && {
+    echo "Usage: dmenu_query <engine>"
+    exit 1
+}
+
+engine="$1"
+
+# Handle engines that don't need a query
+case "$engine" in
+    chatgpt)
+        $BROWSER "https://chatgpt.com/"
+        exit
+        ;;
+esac
+
+# Prompt only for search-based engines
+query=$(printf "" | dmenu -p "$engine search:")
+[ -z "$query" ] && exit
+
+# URL encode
+if command -v jq >/dev/null 2>&1; then
+    encoded=$(printf "%s" "$query" | jq -sRr @uri)
+else
+    encoded=$(printf "%s" "$query" | sed 's/ /+/g')
+fi
+
+# Define search URLs
+case "$engine" in
+    youtube)
+        url="https://www.youtube.com/results?search_query=$encoded"
+        ;;
+    google)
+        url="https://www.google.com/search?q=$encoded"
+        ;;
+    github)
+        url="https://github.com/search?q=$encoded"
+        ;;
+    *)
+        echo "Unknown engine: $engine"
+        exit 1
+        ;;
+esac
+
+# Open in browser
+$BROWSER "$url"

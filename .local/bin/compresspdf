@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+
+# Usage:
+# ./compress-pdf.sh input.pdf 30 output.pdf
+# (30 = compression percentage)
+
+if [[ $# -lt 2 ]]; then
+  echo "Usage: $0 input.pdf <compression_percent> [output.pdf]"
+  exit 1
+fi
+
+INPUT="$1"
+PERCENT="$2"
+OUTPUT="${3:-compressed.pdf}"
+
+if [[ ! -f "$INPUT" ]]; then
+  echo "Error: Input PDF not found"
+  exit 1
+fi
+
+if ! [[ "$PERCENT" =~ ^[0-9]+$ ]] || (( PERCENT < 1 || PERCENT > 100 )); then
+  echo "Compression percent must be between 1 and 100"
+  exit 1
+fi
+
+# Map percentage → Ghostscript quality profile
+if (( PERCENT <= 25 )); then
+  QUALITY="/screen"
+elif (( PERCENT <= 50 )); then
+  QUALITY="/ebook"
+elif (( PERCENT <= 75 )); then
+  QUALITY="/printer"
+else
+  QUALITY="/prepress"
+fi
+
+echo "Compressing '$INPUT'"
+echo "Compression level: $PERCENT%"
+echo "Ghostscript profile: $QUALITY"
+echo "Output file: $OUTPUT"
+
+gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 \
+   -dPDFSETTINGS=$QUALITY \
+   -dNOPAUSE -dQUIET -dBATCH \
+   -sOutputFile="$OUTPUT" "$INPUT"
+
+echo "Done ✅"
+ls -lh "$INPUT" "$OUTPUT"

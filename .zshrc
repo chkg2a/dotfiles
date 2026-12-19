@@ -3,7 +3,8 @@
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-PATH="$PATH:/home/xrenne/.local/bin"
+[[ ! -r "$HOME/.config/zsh-private.zsh" ]] || source "$HOME/.config/zsh-private.zsh"
+PATH="$PATH:$HOME/.local/bin"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
@@ -77,6 +78,7 @@ plugins=(
 	zsh-syntax-highlighting
 	you-should-use
 	zsh-bat
+  zsh-history-substring-search
   vi-mode
 )
 
@@ -105,14 +107,8 @@ zle -N zle-keymap-select
 #   export EDITOR='nvim'
 # fi
 
-export GRADLE_USER_HOME=/mnt/ssd/gradle
+#
 
-export TMPDIR=/mnt/ssd/tmp
-export TEMP=/mnt/ssd/tmp
-export TMP=/mnt/ssd/tmp
-
-# export npm_config_cache=/mnt/ssd/npm-cache
-# export NPM_CONFIG_TMP=/mnt/ssd/tmp
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -129,3 +125,12 @@ export TMP=/mnt/ssd/tmp
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 eval "$(zoxide init --cmd cd zsh)"
+
+
+# pnpm
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

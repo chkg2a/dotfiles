@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+
+set -e
+
+QUALITY="/ebook"
+REPLACE=false
+
+usage() {
+    echo "Usage:"
+    echo "  $0 <input_dir> [--quality screen|ebook|printer|prepress] [--replace]"
+    exit 1
+}
+
+# ------------------ parse args ------------------
+INPUT_DIR=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --quality)
+            case "$2" in
+                screen) QUALITY="/screen" ;;
+                ebook) QUALITY="/ebook" ;;
+                printer) QUALITY="/printer" ;;
+                prepress) QUALITY="/prepress" ;;
+                *) echo "❌ Invalid quality"; usage ;;
+            esac
+            shift 2
+            ;;
+        --replace)
+            REPLACE=true
+            shift
+            ;;
+        -*)
+            usage
+            ;;
+        *)
+            INPUT_DIR="$1"
+            shift
+            ;;
+    esac
+done
+
+[[ -z "$INPUT_DIR" ]] && usage
+[[ ! -d "$INPUT_DIR" ]] && echo "❌ Input directory not found" && exit 1
+
+INPUT_DIR="$(realpath "$INPUT_DIR")"
+
+if [[ "$REPLACE" == false ]]; then
+    OUTPUT_DIR="${INPUT_DIR}_compressed"
+    mkdir -p "$OUTPUT_DIR"
+    echo "📁 Output directory: $OUTPUT_DIR"
+else
+    echo "⚠️  REPLACE MODE ENABLED — originals will be overwritten"
+fi
+
+# ------------------ compress ------------------
+find "$INPUT_DIR" -type f -iname "*.pdf" | while read -r pdf; do
+    echo "🔧 Compressing: $pdf"
+
+    if [[ "$REPLACE" == true ]]; then
+        tmp="${pdf}.tmp.pdf"
+        out="$tmp"
+    else
+        rel="${pdf#$INPUT_DIR/}"
+        out="$OUTPUT_DIR/$rel"
+        mkdir -p "$(dirname "$out")"
+    fi
+
+    gs \
+      -sDEVICE=pdfwrite \
+      -dCompatibilityLevel=1.4 \
+      -dPDFSETTINGS="$QUALITY" \
+      -dNOPAUSE \
+      -dQUIET \
+      -dBATCH \
+      -sOutputFile="$out" \
+      "$pdf" || {
+          echo "❌ Failed: $pdf"
+          continue
+      }
+
+    if [[ "$REPLACE" == true ]]; then
+        mv "$out" "$pdf"
+    fi
+done
+
+echo "✅ Compression complete"

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -eu
+dir=${SCREENSHOT_DIR:-"$HOME/Pictures/Screenshots"}
+mkdir -p "$dir"
+case ${1:-} in
+  full) set -- ;;
+  select) set -- -s ;;
+  *) echo "Usage: screenshot full|select" >&2; exit 2 ;;
+esac
+file=$(mktemp "$dir/$(date +%F_%H-%M-%S)-XXXXXX.png")
+if maim "$@" "$file"; then
+    xclip -selection clipboard -t image/png -i "$file"
+    echo "$file"
+else
+    unlink "$file"
+    exit 1
+fi

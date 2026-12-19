@@ -1,0 +1,44 @@
+#!/bin/bash
+
+SRC="$HOME/Downloads"
+DEST="$HOME/Downloads/CLEANUPS"
+
+# Create folders if they don't exist
+mkdir -p "$DEST/Documents/PDFs"
+mkdir -p "$DEST/Documents/PPTx"
+mkdir -p "$DEST/Documents/Words"
+mkdir -p "$DEST/Pictures"
+mkdir -p "$DEST/Videos"
+mkdir -p "$DEST/Zips"
+mkdir -p "$DEST/TEMPs"
+
+# Move files based on extension
+for file in "$SRC"/*; do
+    [ -f "$file" ] || continue
+
+    case "${file,,}" in
+        *.pdf)
+            mv "$file" "$DEST/Documents/PDFs/"
+            ;;
+        *.ppt|*.pptx)
+            mv "$file" "$DEST/Documents/PPTx/"
+            ;;
+        *.doc|*.docx)
+            mv "$file" "$DEST/Documents/Words/"
+            ;;
+        *.jpg|*.jpeg|*.png|*.gif|*.webp)
+            mv "$file" "$DEST/Pictures/"
+            ;;
+        *.mp4|*.mkv|*.avi|*.mov)
+            mv "$file" "$DEST/Videos/"
+            ;;
+        *.zip|*.rar|*.tar|*.gz|*.7z)
+            mv "$file" "$DEST/Zips/"
+            ;;
+        *)
+            mv "$file" "$DEST/TEMPs/"
+            ;;
+    esac
+done
+
+echo "Cleanup complete!"

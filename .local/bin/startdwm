@@ -1,0 +1,8 @@
+#!/bin/sh
+# A clean exit ends X. Restart a crashed window manager after a short delay.
+while command -v dwm >/dev/null; do
+    dwm && exit 0
+    sleep 2
+done
+echo 'dwm is not installed' >&2
+exit 1
