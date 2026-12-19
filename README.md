@@ -7,7 +7,7 @@ git clone --depth 1 https://github.com/chkg2a/dot-install.git ~/dot-install
 bash ~/dot-install/installer.sh
 ```
 
-X starts on tty1. The startdwm launcher restarts dwm on failure and respects normal logout. The active sources are dwm-small and dwm-bar. The editable [flexipatch configuration](https://github.com/chkg2a/dwm-flexipatch) and [Neovim configuration](https://github.com/chkg2a/nvim) are maintained separately. This checkout includes the finalized sources and editor snapshot.
+X starts on tty1. The startdwm launcher restarts dwm on failure and respects normal logout. The active sources are dwm-small and dwm-bar. The editable [flexipatch configuration](https://github.com/chkg2a/dwm-flexipatch) and [Neovim configuration](https://github.com/chkg2a/nvim-scratch) are maintained separately. This checkout includes the finalized sources and editor snapshot.
 
 Only commands listed in bin.list are installed. Screenshots default to ~/Pictures/Screenshots. Use SCREENSHOT_DIR to change the destination. Run cleanup and compression tools manually after reviewing their options.
 
