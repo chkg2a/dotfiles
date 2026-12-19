@@ -1,3 +1,5 @@
+local notes = require("config.notes")
+
 return {
 	{
 		"L3MON4D3/LuaSnip",
@@ -89,6 +91,9 @@ return {
 	},
 	{
 		"3rd/image.nvim",
+		cond = function()
+			return #vim.api.nvim_list_uis() > 0
+		end,
 		dependencies = { "luarocks.nvim" },
 		opts = {},
 	},
@@ -274,6 +279,7 @@ return {
 	},
 	{
 		"epwalsh/obsidian.nvim",
+		cond = notes.available,
 		version = "*",
 		event = "VeryLazy",
 		-- lazy = true,
@@ -287,11 +293,12 @@ return {
 	},
 	{
 		"chkg2a/todo-obsidian.nvim",
+		cond = notes.available,
 		lazy = false, -- load on startup
 		priority = 100, -- load early if needed
 		opts = {
 			file_paths = {
-				main_todo = (vim.env.NOTES_DIR or vim.fn.expand("~/Documents/Notes")) .. "/journaling/todos/TODO.md",
+				main_todo = notes.path .. "/journaling/todos/TODO.md",
 			},
 		},
 		config = function(_, opts)

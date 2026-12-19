@@ -1,9 +1,5 @@
-local mason = require("mason")
 local mason_lspconfig = require("mason-lspconfig")
 local capabilities = require("blink.cmp").get_lsp_capabilities()
-
--- Enable Mason
-mason.setup()
 
 -- Install servers
 mason_lspconfig.setup({

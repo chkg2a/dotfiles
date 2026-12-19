@@ -2,7 +2,7 @@ require("obsidian").setup({
 	workspaces = {
 		{
 			name = "personal",
-			path = vim.env.NOTES_DIR or vim.fn.expand("~/Documents/Notes"),
+			path = require("config.notes").path,
 		},
 	},
 	templates = {

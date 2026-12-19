@@ -1,3 +1,5 @@
+local notes = require("config.notes")
+
 require("telescope").setup({
 	defaults = {
 		file_ignore_patterns = {
@@ -17,8 +19,8 @@ require("telescope").setup({
 				search_dirs = {
 					"~/Projects",
 					"~/.local/share/clone",
-					vim.env.NOTES_DIR or "~/Documents/Notes",
 					"~/.config/",
+					notes.available() and notes.path or nil,
 				},
 			},
 		},
